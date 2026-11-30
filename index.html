@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hum Graduated!</title>
+<style>
+body{font-family:Arial,sans-serif;text-align:center;background:#e8f5e9;margin:0;padding:20px}
+.card{background:white;max-width:420px;margin:40px auto;padding:25px;border-radius:20px;box-shadow:0 5px 20px rgba(0,0,0,0.1)}
+h1{color:#0f5132;font-size:28px}
+button{display:block;width:100%;padding:15px;margin:10px 0;font-size:18px;border:none;border-radius:12px;cursor:pointer;background:#0f5132;color:white}
+button.blue{background:#2196f3}
+button.green{background:#4caf50}
+button.orange{background:#ff9800}
+.hidden{display:none}
+.big{font-size:60px}
+code{background:#eee;padding:3px 8px;border-radius:6px}
+</style>
+</head>
+<body>
+
+<div class="card" id="step1">
+  <div class="big">🎓💻</div>
+  <h1>Hey Hum!</h1>
+  <p>Wait... is this a real Computer Science graduate?</p>
+  <p><code>if (Hum.graduated == true) { celebrate(); }</code></p>
+  <h2>How are you feeling right now?</h2>
+  <button onclick="happy()">😊 Happy - I finally did it!</button>
+  <button class="blue" onclick="sad()">😢 Sad - No more free WiFi</button>
+</div>
+
+<div class="card hidden" id="step2">
+  <div class="big">🐛</div>
+  <h1 id="q2text"></h1>
+  <p>One last question, future developer...</p>
+  <h2>Be honest, how many bugs did you leave in your final project?</h2>
+  <button class="orange" onclick="many()">🐛🐛🐛 A lot - It still works though</button>
+  <button class="green" onclick="zero()">✨ Zero - I'm a genius</button>
+</div>
+
+<div class="card hidden" id="final">
+  <div class="big">🎉🎓💻</div>
+  <h1>CONGRATULATIONS HUM!!!</h1>
+  <p id="finalMsg" style="font-size:18px;line-height:1.7"></p>
+  <p><b>Welcome to the real world of fixing bugs!</b><br>From your favourite person ❤️</p>
+  <button onclick="location.reload()">Run Again 🔄</button>
+</div>
+
+<script>
+let mood = "";
+function happy(){ mood="happy"; showStep2("Yesss! As you should be, Engineer!"); }
+function sad(){ mood="sad"; showStep2("No more free WiFi? Tragic. But listen..."); }
+function showStep2(text){
+  document.getElementById('step1').classList.add('hidden');
+  document.getElementById('step2').classList.remove('hidden');
+  document.getElementById('q2text').innerText = text;
+}
+function many(){ finish("many"); }
+function zero(){ finish("zero"); }
+function finish(bugs){
+  document.getElementById('step2').classList.add('hidden');
+  document.getElementById('final').classList.remove('hidden');
+  let msg = "";
+  if(mood==="happy" && bugs==="many"){
+    msg = "Congratulations Hum! You officially have a Degree in Computer Science! You survived 4 years of 'it works on my machine', Stack Overflow, and 3am debugging. Now welcome to the real world: Where you will fix 1 bug and create 10 more. We are so proud of you, future bug fixer!";
+  } else if(mood==="happy" && bugs==="zero"){
+    msg = "Zero bugs? Liar! 😂 We all know you just didn't test it enough. Congratulations Hum! Computer Science Degree UNLOCKED! Welcome to the world where clients say 'it was working yesterday' and you say 'have you tried turning it off and on again?' We are so proud of you!";
+  } else if(mood==="sad" && bugs==="many"){
+    msg = "Don't be sad Hum! You finished! Even with all those bugs, you still graduated! Congratulations on your Computer Science Degree! Welcome to adulting: Where your code will break in production on a Friday at 5pm. You got this, bug hunter!";
+  } else {
+    msg = "Zero bugs AND sad? Hum, please! 😂 Congratulations on your Computer Science Degree! You are officially too smart to be sad. Welcome to the world of fixing bugs, drinking coffee, and Googling 'how to center a div' for the 1000th time. We are so proud of you!";
+  }
+  document.getElementById('finalMsg').innerText = msg;
+  for(let i=0;i<120;i++){
+    let c=document.createElement('div');
+    c.innerText=['🎓','💻','🐛','🎉','☕'][Math.floor(Math.random()*5)];
+    c.style.position='fixed';
+    c.style.left=Math.random()*100+'vw'; c.style.top='-20px';
+    c.style.fontSize='28px'; document.body.appendChild(c);
+    let fall=setInterval(()=>{ let t=parseInt(c.style.top); c.style.top=(t+5)+'px'; if(t>window.innerHeight) clearInterval(fall); },30);
+  }
+}
+</script>
+</body>
+</html>
